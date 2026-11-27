@@ -1,0 +1,5 @@
+[
+  {"user_id": "USR-ALICE", "username": "alice", "password": "alice-demo-pass", "display_name": "Alice (demo user)"},
+  {"user_id": "USR-BOB", "username": "bob", "password": "bob-demo-pass", "display_name": "Bob (demo user)"},
+  {"user_id": "USR-CAROL", "username": "carol", "password": "carol-demo-pass", "display_name": "Carol (demo user)"}
+]

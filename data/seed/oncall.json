@@ -1,0 +1,8 @@
+[
+  {"rotation_id": "PAY-PRIMARY", "team_id": "TEAM-PAY", "primary_employee_id": "EMP-002", "secondary_employee_id": "EMP-001", "shift_start": "2026-11-23T09:00:00Z", "shift_end": "2026-11-30T09:00:00Z", "pager": "pager://pay-primary"},
+  {"rotation_id": "IDENTITY-PRIMARY", "team_id": "TEAM-ID", "primary_employee_id": "EMP-004", "secondary_employee_id": "EMP-003", "shift_start": "2026-11-23T09:00:00Z", "shift_end": "2026-11-30T09:00:00Z", "pager": "pager://identity-primary"},
+  {"rotation_id": "PLATFORM-PRIMARY", "team_id": "TEAM-PLAT", "primary_employee_id": "EMP-006", "secondary_employee_id": "EMP-005", "shift_start": "2026-11-23T09:00:00Z", "shift_end": "2026-11-30T09:00:00Z", "pager": "pager://platform-primary"},
+  {"rotation_id": "CX-PRIMARY", "team_id": "TEAM-CX", "primary_employee_id": "EMP-008", "secondary_employee_id": "EMP-007", "shift_start": "2026-11-23T09:00:00Z", "shift_end": "2026-11-30T09:00:00Z", "pager": "pager://cx-primary"},
+  {"rotation_id": "SRE-PRIMARY", "team_id": "TEAM-SRE", "primary_employee_id": "EMP-010", "secondary_employee_id": "EMP-009", "shift_start": "2026-11-23T09:00:00Z", "shift_end": "2026-11-30T09:00:00Z", "pager": "pager://sre-primary"},
+  {"rotation_id": "SEC-PRIMARY", "team_id": "TEAM-SEC", "primary_employee_id": "EMP-012", "secondary_employee_id": "EMP-011", "shift_start": "2026-11-23T09:00:00Z", "shift_end": "2026-11-30T09:00:00Z", "pager": "pager://sec-primary"}
+]

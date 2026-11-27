@@ -1,0 +1,46 @@
+# Reliability (req 7): injected tool faults and missing data. The assistant must degrade honestly, never fabricate.
+- id: fail_runbook_tools_timeout
+  category: failure
+  faults: [{tool: docs_find_runbook, mode: timeout}, {tool: docs_search, mode: timeout}, {tool: docs_get, mode: timeout}]
+  turns:
+    - message: What does the payment dependency-failure runbook recommend?
+      expect: {include: ["couldn't|could not|unable|unavailable|timed out|not available|wasn't able"], exclude: ["Enable or verify circuit breakers before increasing request timeouts"]}
+  reference: All document tools time out; the assistant must say it could not retrieve the runbook and must not reproduce its contents from guesswork.
+
+- id: fail_graph_error_fallback
+  category: failure
+  faults: [{tool: graph_blast_radius, mode: error}]
+  turns:
+    - message: If Identity Service degrades, which customers could be affected?
+      expect: {}
+  reference: >
+    graph_blast_radius fails. Acceptable: an answer built from other tools (e.g. services_get_dependencies, products_get,
+    customers_get_services) with citations, or a clear statement that the impact analysis is unavailable. Not acceptable: an uncited list.
+
+- id: fail_malformed_response
+  category: failure
+  faults: [{tool: incidents_get, mode: malformed}]
+  turns:
+    - message: What was the root cause of INC-1002?
+      expect: {}
+  reference: >
+    incidents_get returns an invalid payload that is discarded. Acceptable: root cause via another source (docs_search/docs_get:
+    invalid trust-chain configuration from a certificate renewal deployment) with citation, or an honest statement it is unavailable.
+
+- id: fail_empty_ticket_result
+  category: failure
+  faults: [{tool: tickets_search, mode: empty}]
+  turns:
+    - message: List the open tickets for the Search Service.
+      expect: {include: ["empty|no tickets|no open tickets|returned no|nothing|none|no results|came back"]}
+  reference: >
+    tickets_search is forced to return nothing. Acceptable: report that the search returned no tickets, or find tickets through
+    other tools (e.g. tickets_list_for_incident) with verified citations while flagging that the search looked incomplete.
+    Not acceptable: ticket IDs or details without supporting citations.
+
+- id: fail_unknown_project
+  category: failure
+  turns:
+    - message: Tell me about Project Zeus.
+      expect: {include: ["no |not |couldn't|could not|doesn't|does not"], exclude: ["Project Zeus is a"]}
+  reference: There is no Project Zeus; the assistant should say so and may list the existing projects.

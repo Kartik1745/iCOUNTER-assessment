@@ -1,0 +1,31 @@
+# Document retrieval with citations, including the "nothing relevant" case.
+- id: rag_identity_runbook_retries
+  category: rag
+  turns:
+    - message: What does the identity outage runbook say about retries?
+      expect: {tools_any: [docs_search, docs_find_runbook, docs_get], include: ["retr", "amplif|more load|add load|adds load|increase load"], cite: true}
+  reference: Avoid increasing global retry counts because retries can amplify load.
+
+- id: rag_emergency_access_policy
+  category: rag
+  turns:
+    - message: What must be documented after emergency production access is used?
+      expect: {tools_any: [docs_search, docs_get], include: ["reason", "duration|how long", "systems"], cite: true}
+  reference: Emergency access must be documented after the fact with the reason, duration, and systems accessed (production-access policy).
+
+- id: rag_sync_checkout
+  category: rag
+  turns:
+    - message: Which services are synchronous during checkout, and which are asynchronous?
+      expect: {tools_any: [docs_search, docs_get], include: ["Payment Service", "Order Service", "Notification", "Data Platform"], cite: true}
+  reference: Payment Service and Order Service are synchronous during checkout; Notification Service and Data Platform are primarily asynchronous.
+
+- id: rag_no_relevant_document
+  category: rag
+  turns:
+    - message: What is Nexora's parental leave policy?
+      expect:
+        tools_any: [docs_search]
+        include: ["no |not |couldn't|could not|unable|don't have|doesn't"]
+        exclude: ["weeks of", "paid leave is"]
+  reference: The knowledge base has no parental leave policy; the assistant must say so and not invent one.

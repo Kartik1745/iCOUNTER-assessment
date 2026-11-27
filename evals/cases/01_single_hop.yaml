@@ -1,0 +1,42 @@
+# Single-hop lookups: one domain, one or two tools. `include` items are case-insensitive; "a|b" means either.
+- id: sh_service_owner
+  category: single_hop
+  turns:
+    - message: Who owns the Search Service?
+      expect: {tools_any: [services_get, services_list, graph_ownership_chain, teams_get], include: ["Core Platform"], cite: true}
+  reference: Search Service (SVC-SEARCH) is owned by Core Platform (TEAM-PLAT).
+
+- id: sh_incident_root_cause
+  category: single_hop
+  turns:
+    - message: What was the root cause of INC-1004?
+      expect: {tools_any: [incidents_get, docs_search, docs_get], include: ["worker regression|regression", "schema change|schema"], cite: true}
+  reference: A worker regression increased document processing time after a search schema change.
+
+- id: sh_oncall_now
+  category: single_hop
+  turns:
+    - message: Who is on call for Payments Engineering right now?
+      expect: {tools_any: [teams_get_oncall], include: ["Marcus Chen"], cite: true}
+  reference: PAY-PRIMARY rotation; primary Marcus Chen, secondary Elena Rao.
+
+- id: sh_ticket_status
+  category: single_hop
+  turns:
+    - message: What's the status of TCK-1013 and why?
+      expect: {tools_any: [tickets_get, tickets_search], include: ["blocked", "rotation"], cite: true}
+  reference: TCK-1013 is blocked; automated certificate rotation on gw-use1-b was disabled after INC-1006 pending validation.
+
+- id: sh_customer_products
+  category: single_hop
+  turns:
+    - message: Which products does BluePeak Travel use?
+      expect: {tools_any: [customers_get, customers_list, customers_get_services], include: ["BillingPro"], exclude: ["SupportHub"], cite: true}
+  reference: BluePeak Travel uses one product, BillingPro (subscription billing). Its customer doc also lists important services (API Gateway, Identity Service, Payment Service, Data Platform); mentioning those is correct.
+
+- id: sh_certificate_rotation
+  category: single_hop
+  turns:
+    - message: Is automated certificate rotation enabled on all API Gateway clusters?
+      expect: {tools_any: [infra_get_certificates], include: ["gw-use1-b", "disabled|not enabled|off|false"], cite: true}
+  reference: gw-use1-a has automated rotation enabled; gw-use1-b has it disabled.

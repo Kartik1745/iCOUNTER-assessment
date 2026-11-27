@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Nexora Assistant</title>
+  <link rel="preload" href="/static/fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232747c9' d='M4 4h4l8 10V4h4v16h-4L8 10v10H4z'/%3E%3C/svg%3E">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div id="banner" class="banner" role="alert" hidden><span id="banner-text"></span><button type="button" id="banner-retry" class="btn small">Retry now</button></div>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card" novalidate>
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h4l8 10V4h4v16h-4L8 10v10H4z"/></svg>
+      <h1>Nexora Assistant</h1>
+      <p class="lede">Ask about services, incidents, teams, customers and tickets. Every answer shows the sources it came from.</p>
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" id="login-submit" class="btn primary">Sign in</button>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <p class="hint">Demo accounts: alice, bob and carol. The password is the name followed by -demo-pass.</p>
+    </form>
+  </section>
+
+  <div id="app-view" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Conversations and memory">
+      <div class="sidebar-head">
+        <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h4l8 10V4h4v16h-4L8 10v10H4z"/></svg>Nexora</span>
+        <button type="button" id="close-sidebar" class="icon-btn only-mobile" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button type="button" id="new-session" class="btn primary block">New conversation</button>
+      <nav aria-label="Conversations"><div id="session-list"></div></nav>
+      <section class="memory" aria-labelledby="memory-heading">
+        <h2 id="memory-heading">What I remember about you</h2>
+        <ul id="memory-list"></ul>
+      </section>
+      <div class="account"><span id="whoami"></span><button type="button" id="logout" class="link-btn">Sign out</button></div>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" id="open-sidebar" class="icon-btn only-mobile" aria-label="Open conversations">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <h1 id="session-title" class="session-title">New conversation</h1>
+      </header>
+      <div id="scroller" class="scroller"><div id="messages" class="messages"></div></div>
+      <div class="dock">
+      <button type="button" id="jump" class="jump" hidden>Jump to latest</button>
+      <form id="composer" class="composer">
+        <label for="input" class="sr-only">Message</label>
+        <textarea id="input" rows="1" placeholder="Ask a question about Nexora" enterkeyhint="send"></textarea>
+        <div class="side">
+          <span id="counter" class="counter" aria-live="polite"></span>
+          <button type="button" id="stop" class="btn" hidden>Stop</button>
+          <button type="submit" id="send" class="btn primary" disabled>Send</button>
+        </div>
+      </form>
+      <p class="foot-note">Answers come from Nexora's systems and documents. Ticket changes run only after you confirm them.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

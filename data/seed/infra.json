@@ -1,0 +1,46 @@
+{
+  "clusters": [
+    {"cluster_id": "gw-use1-a", "service_id": "SVC-GW", "region": "us-east-1", "environment": "production", "node_count": 12, "status": "healthy"},
+    {"cluster_id": "gw-use1-b", "service_id": "SVC-GW", "region": "us-east-1", "environment": "production", "node_count": 12, "status": "healthy"},
+    {"cluster_id": "id-auth-use1-a", "service_id": "SVC-ID", "region": "us-east-1", "environment": "production", "node_count": 8, "status": "healthy"},
+    {"cluster_id": "id-auth-use1-b", "service_id": "SVC-ID", "region": "us-east-1", "environment": "production", "node_count": 8, "status": "healthy"},
+    {"cluster_id": "pay-use1-a", "service_id": "SVC-PAY", "region": "us-east-1", "environment": "production", "node_count": 10, "status": "healthy"},
+    {"cluster_id": "ord-use1-a", "service_id": "SVC-ORD", "region": "us-east-1", "environment": "production", "node_count": 8, "status": "healthy"},
+    {"cluster_id": "notify-use1-a", "service_id": "SVC-NOTIFY", "region": "us-east-1", "environment": "production", "node_count": 6, "status": "healthy"},
+    {"cluster_id": "search-use1-a", "service_id": "SVC-SEARCH", "region": "us-east-1", "environment": "production", "node_count": 6, "status": "healthy"},
+    {"cluster_id": "cust-use1-a", "service_id": "SVC-CUST", "region": "us-east-1", "environment": "production", "node_count": 6, "status": "healthy"},
+    {"cluster_id": "data-use1-a", "service_id": "SVC-DATA", "region": "us-east-1", "environment": "production", "node_count": 16, "status": "healthy"}
+  ],
+  "deployments": [
+    {"deployment_id": "DEP-2001", "service_id": "SVC-PAY", "cluster_id": "pay-use1-a", "version": "pay-routing-config-2026.06.14", "change_summary": "Processor-routing configuration change", "deployed_at": "2026-06-14T13:02:00Z", "deployed_by": "EMP-002", "status": "rolled_back", "related_incident_id": "INC-1001"},
+    {"deployment_id": "DEP-2002", "service_id": "SVC-ID", "cluster_id": "id-auth-use1-b", "version": "id-certs-2026.07.02", "change_summary": "Certificate renewal deployment for one authentication cluster", "deployed_at": "2026-07-02T08:40:00Z", "deployed_by": "EMP-004", "status": "rolled_back", "related_incident_id": "INC-1002"},
+    {"deployment_id": "DEP-2003", "service_id": "SVC-SEARCH", "cluster_id": "search-use1-a", "version": "search-indexer-4.12.0", "change_summary": "Indexing worker update after search schema change", "deployed_at": "2026-08-05T06:15:00Z", "deployed_by": "EMP-006", "status": "rolled_back", "related_incident_id": "INC-1004"},
+    {"deployment_id": "DEP-2004", "service_id": "SVC-CUST", "cluster_id": "cust-use1-a", "version": "cust-profile-sync-2.8.0", "change_summary": "Profile synchronization consumer deployment", "deployed_at": "2026-08-23T09:10:00Z", "deployed_by": "EMP-008", "status": "succeeded", "related_incident_id": "INC-1005"},
+    {"deployment_id": "DEP-2005", "service_id": "SVC-GW", "cluster_id": "gw-use1-b", "version": "gw-cert-bundle-2026.09.03", "change_summary": "Automated certificate renewal (bundle with incomplete intermediate chain)", "deployed_at": "2026-09-03T04:00:00Z", "deployed_by": "automation", "status": "failed", "related_incident_id": "INC-1006"},
+    {"deployment_id": "DEP-2006", "service_id": "SVC-GW", "cluster_id": "gw-use1-b", "version": "gw-cert-bundle-2026.09.03-fix", "change_summary": "Corrected certificate bundle", "deployed_at": "2026-09-03T05:10:00Z", "deployed_by": "EMP-006", "status": "succeeded", "related_incident_id": "INC-1006"},
+    {"deployment_id": "DEP-2007", "service_id": "SVC-PAY", "cluster_id": "pay-use1-a", "version": "payment-svc-7.4.0", "change_summary": "Mercury: processor routing improvements (phase 2)", "deployed_at": "2026-11-18T10:00:00Z", "deployed_by": "EMP-002", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2008", "service_id": "SVC-ID", "cluster_id": "id-auth-use1-a", "version": "identity-svc-5.2.1", "change_summary": "Orion: legacy OAuth client migration batch 3", "deployed_at": "2026-11-20T09:30:00Z", "deployed_by": "EMP-004", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2009", "service_id": "SVC-NOTIFY", "cluster_id": "notify-use1-a", "version": "notify-svc-3.9.0", "change_summary": "Apollo: provider-latency alert instrumentation", "deployed_at": "2026-11-19T15:00:00Z", "deployed_by": "EMP-008", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2010", "service_id": "SVC-GW", "cluster_id": "gw-use1-a", "version": "gateway-9.1.0", "change_summary": "Atlas: correlation ID standardization", "deployed_at": "2026-11-17T11:00:00Z", "deployed_by": "EMP-006", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2011", "service_id": "SVC-SEARCH", "cluster_id": "search-use1-a", "version": "search-indexer-4.14.2", "change_summary": "Atlas: queue-age metrics", "deployed_at": "2026-11-10T13:00:00Z", "deployed_by": "EMP-006", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2012", "service_id": "SVC-ORD", "cluster_id": "ord-use1-a", "version": "order-svc-6.0.3", "change_summary": "Routine dependency updates", "deployed_at": "2026-11-12T10:00:00Z", "deployed_by": "EMP-008", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2013", "service_id": "SVC-CUST", "cluster_id": "cust-use1-a", "version": "cust-profile-2.11.0", "change_summary": "Preference freshness metrics for Apollo gates", "deployed_at": "2026-11-05T10:00:00Z", "deployed_by": "EMP-008", "status": "succeeded", "related_incident_id": null},
+    {"deployment_id": "DEP-2014", "service_id": "SVC-DATA", "cluster_id": "data-use1-a", "version": "data-platform-12.3.0", "change_summary": "Ingestion lag labelling for stale datasets", "deployed_at": "2026-11-06T08:00:00Z", "deployed_by": "EMP-005", "status": "succeeded", "related_incident_id": null}
+  ],
+  "certificates": [
+    {"cert_id": "CERT-GW-A", "cluster_id": "gw-use1-a", "service_id": "SVC-GW", "common_name": "api.nexora.example", "issuer": "Nexora Public CA G2", "not_before": "2026-09-03T00:00:00Z", "not_after": "2026-12-02T00:00:00Z", "auto_rotation_enabled": true, "chain_valid": true, "last_rotated_at": "2026-09-03T04:00:00Z"},
+    {"cert_id": "CERT-GW-B", "cluster_id": "gw-use1-b", "service_id": "SVC-GW", "common_name": "api.nexora.example", "issuer": "Nexora Public CA G2", "not_before": "2026-09-03T05:10:00Z", "not_after": "2026-12-02T05:10:00Z", "auto_rotation_enabled": false, "chain_valid": true, "last_rotated_at": "2026-09-03T05:10:00Z"},
+    {"cert_id": "CERT-ID-A", "cluster_id": "id-auth-use1-a", "service_id": "SVC-ID", "common_name": "auth.nexora.example", "issuer": "Nexora Internal CA", "not_before": "2026-07-02T10:00:00Z", "not_after": "2027-01-02T10:00:00Z", "auto_rotation_enabled": true, "chain_valid": true, "last_rotated_at": "2026-07-02T10:00:00Z"},
+    {"cert_id": "CERT-ID-B", "cluster_id": "id-auth-use1-b", "service_id": "SVC-ID", "common_name": "auth.nexora.example", "issuer": "Nexora Internal CA", "not_before": "2026-07-02T10:00:00Z", "not_after": "2027-01-02T10:00:00Z", "auto_rotation_enabled": true, "chain_valid": true, "last_rotated_at": "2026-07-02T10:00:00Z"}
+  ],
+  "service_health": [
+    {"service_id": "SVC-GW", "status": "healthy", "availability_30d": 99.98, "p95_latency_ms": 85, "error_rate_pct": 0.04, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-ID", "status": "healthy", "availability_30d": 99.97, "p95_latency_ms": 120, "error_rate_pct": 0.06, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-PAY", "status": "healthy", "availability_30d": 99.95, "p95_latency_ms": 1050, "error_rate_pct": 0.11, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-ORD", "status": "healthy", "availability_30d": 99.96, "p95_latency_ms": 310, "error_rate_pct": 0.08, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-NOTIFY", "status": "healthy", "availability_30d": 99.9, "p95_latency_ms": 640, "error_rate_pct": 0.2, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-SEARCH", "status": "healthy", "availability_30d": 99.93, "p95_latency_ms": 180, "error_rate_pct": 0.05, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-CUST", "status": "healthy", "availability_30d": 99.96, "p95_latency_ms": 95, "error_rate_pct": 0.03, "checked_at": "2026-11-26T08:00:00Z"},
+    {"service_id": "SVC-DATA", "status": "healthy", "availability_30d": 99.9, "p95_latency_ms": 2400, "error_rate_pct": 0.1, "checked_at": "2026-11-26T08:00:00Z"}
+  ]
+}

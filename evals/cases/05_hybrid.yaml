@@ -1,0 +1,34 @@
+# Hybrid multi-step questions that combine tools, graph and documents (req 6).
+- id: hy_pdf_payment_incident
+  category: hybrid
+  turns:
+    - message: The Payment Service had an incident recently. What was affected, who owns the dependency, and what does the relevant runbook recommend?
+      expect:
+        tools_all: ["incidents_list|incidents_get|incidents_get_impact", "docs_find_runbook|docs_search|docs_get"]
+        include: ["INC-1001", "Northstar", "BluePeak", "circuit breaker", "retr"]
+        cite: true
+  reference: >
+    INC-1001 (Sev-1, 2026-06-14): p95 auth latency 1.2s->4.8s for 47 min; Northstar Retail and BluePeak Travel directly impacted,
+    other CommerceCloud customers elevated latency. Root cause: a processor-routing configuration increased synchronous dependency
+    calls during a processor degradation event. Incident commander Sameer Kulkarni (SRE); owner team Payments Engineering.
+    Resolution: routing config reverted, SRE adjusted circuit-breaker threshold, latency back to baseline within 12 minutes of
+    rollback; follow-up in Project Mercury. The external payment processor has no owner recorded in the KB.
+    Payment Service dependencies and owners: Identity Service (Identity Platform), API Gateway (Core Platform), Order Service
+    (Customer Experience), Data Platform (Core Platform). The KB also records the reverse edges: Order Service and Data Platform
+    depend on Payment Service (cycle), so naming them as possible knock-on impact, labelled as inference, is correct. Runbook (payment-database-failure.md): confirm scope via dashboards,
+    isolate which dependency, enable/verify circuit breakers before increasing timeouts, avoid retries that amplify load,
+    notify Payments Engineering and SRE for Sev-1.
+
+- id: hy_identity_blast_radius_oncall
+  category: hybrid
+  turns:
+    - message: If Identity Service degrades, which products and customers are hit, and who is on call to handle it?
+      expect: {tools_all: ["graph_blast_radius|customers_get_services", "teams_get_oncall"], include: ["Daniel Ortiz", "Northstar", "SupportHub"], cite: true}
+  reference: Identity Platform owns Identity Service; IDENTITY-PRIMARY primary on-call Daniel Ortiz (secondary Priya Nair); all products and customers potentially affected.
+
+- id: hy_gateway_certificate
+  category: hybrid
+  turns:
+    - message: The API Gateway had a certificate problem. What happened, which follow-up work is still open, and is automated rotation back on?
+      expect: {tools_any: [incidents_get, incidents_get_followups, tickets_search, infra_get_certificates], include: ["INC-1006", "TCK-1013", "gw-use1-b"], cite: true}
+  reference: INC-1006 (2026-09-03) incomplete intermediate chain on one gateway cluster; TCK-1013 (re-enable rotation on gw-use1-b) is blocked; rotation is still disabled on gw-use1-b.

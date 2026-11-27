@@ -1,0 +1,43 @@
+# Relationship / multi-hop questions answered from the knowledge graph.
+- id: mh_employee_team_service_dependency
+  category: multi_hop
+  turns:
+    - message: Which services does Marcus Chen's team own, and what do those services depend on?
+      expect:
+        tools_any: [graph_ownership_chain, services_get_dependencies, graph_dependency_chain]
+        include: ["Payments Engineering", "Payment Service", "Identity Service", "Order Service", "Data Platform", "API Gateway"]
+        cite: true
+  reference: Marcus Chen is tech lead of Payments Engineering, which owns Payment Service; it depends on Identity Service, API Gateway, Order Service and Data Platform.
+
+- id: mh_blast_radius_identity
+  category: multi_hop
+  turns:
+    - message: If Identity Service degrades, which products and customers could be affected?
+      expect:
+        tools_any: [graph_blast_radius]
+        include: ["CommerceCloud", "BillingPro", "SupportHub", "Northstar", "BluePeak", "GreenLeaf", "Redwood"]
+        cite: true
+  reference: All three products depend on Identity Service (directly or via dependent services) so all four customers are potentially affected.
+
+- id: mh_customer_services_owners
+  category: multi_hop
+  turns:
+    - message: Which services does Redwood Outfitters depend on, and which teams own them?
+      expect: {tools_any: [customers_get_services, customers_get], include: ["Search Service", "Core Platform", "Payment Service", "Payments Engineering"], cite: true}
+  reference: Redwood uses CommerceCloud; services include Search (Core Platform), Payment (Payments Engineering), Order (Customer Experience), Identity (Identity Platform), API Gateway (Core Platform).
+
+- id: mh_path_customer_team
+  category: multi_hop
+  turns:
+    - message: How is Northstar Retail connected to the Payments Engineering team?
+      expect: {tools_any: [graph_path_between, customers_get_services, graph_ownership_chain, customers_get], include: ["Payment Service"], cite: true}
+  reference: >
+    Any correct connection is acceptable: Northstar lists Payment Service as an important service (customer doc) and Payment Service is owned
+    by Payments Engineering; Northstar uses CommerceCloud, which is built on Payment Service; INC-1001 (owned by Payments Engineering) impacted Northstar.
+
+- id: mh_projects_depending_on_atlas
+  category: multi_hop
+  turns:
+    - message: Which projects depend on Project Atlas, and why?
+      expect: {tools_any: [projects_get_dependencies], include: ["Apollo", "Mercury"], cite: true}
+  reference: Apollo depends on Atlas observability standards for dashboards; Mercury relies on Atlas for latency and tracing dashboards.

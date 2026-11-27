@@ -1,0 +1,14 @@
+[
+  {"employee_id": "EMP-001", "name": "Elena Rao", "title": "Engineering Manager", "team_id": "TEAM-PAY", "email": "elena.rao@nexora.example", "location": "Bengaluru"},
+  {"employee_id": "EMP-002", "name": "Marcus Chen", "title": "Technical Lead", "team_id": "TEAM-PAY", "email": "marcus.chen@nexora.example", "location": "Singapore"},
+  {"employee_id": "EMP-003", "name": "Priya Nair", "title": "Engineering Manager", "team_id": "TEAM-ID", "email": "priya.nair@nexora.example", "location": "Bengaluru"},
+  {"employee_id": "EMP-004", "name": "Daniel Ortiz", "title": "Technical Lead", "team_id": "TEAM-ID", "email": "daniel.ortiz@nexora.example", "location": "Austin"},
+  {"employee_id": "EMP-005", "name": "Arjun Mehta", "title": "Engineering Manager", "team_id": "TEAM-PLAT", "email": "arjun.mehta@nexora.example", "location": "Pune"},
+  {"employee_id": "EMP-006", "name": "Sofia Alvarez", "title": "Technical Lead", "team_id": "TEAM-PLAT", "email": "sofia.alvarez@nexora.example", "location": "Madrid"},
+  {"employee_id": "EMP-007", "name": "Rohan Iyer", "title": "Engineering Manager", "team_id": "TEAM-CX", "email": "rohan.iyer@nexora.example", "location": "Mumbai"},
+  {"employee_id": "EMP-008", "name": "Mei Wong", "title": "Technical Lead", "team_id": "TEAM-CX", "email": "mei.wong@nexora.example", "location": "Toronto"},
+  {"employee_id": "EMP-009", "name": "Hannah Brooks", "title": "Engineering Manager", "team_id": "TEAM-SRE", "email": "hannah.brooks@nexora.example", "location": "London"},
+  {"employee_id": "EMP-010", "name": "Sameer Kulkarni", "title": "Technical Lead", "team_id": "TEAM-SRE", "email": "sameer.kulkarni@nexora.example", "location": "Pune"},
+  {"employee_id": "EMP-011", "name": "Michael Grant", "title": "Engineering Manager", "team_id": "TEAM-SEC", "email": "michael.grant@nexora.example", "location": "Dublin"},
+  {"employee_id": "EMP-012", "name": "Aisha Patel", "title": "Technical Lead", "team_id": "TEAM-SEC", "email": "aisha.patel@nexora.example", "location": "London"}
+]

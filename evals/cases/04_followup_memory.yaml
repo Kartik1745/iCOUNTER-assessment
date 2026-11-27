@@ -1,0 +1,55 @@
+# Multi-turn context (req 1) and cross-session user memory (req 2).
+- id: fu_apollo_pdf_example
+  category: followup
+  turns:
+    - message: Tell me about Project Apollo.
+      expect: {tools_any: [projects_get, docs_search], include: ["notification"], cite: true}
+    - message: Who owns it?
+      expect: {include: ["Mei Wong", "Rohan Iyer", "Customer Experience"], cite: true}
+    - message: What services does it depend on?
+      expect: {include: ["Notification Service", "Customer Profile Service", "API Gateway", "Identity Service"], cite: true}
+  reference: Apollo involves Notification Service, Customer Profile Service and API Gateway, and depends on Identity Service (and Project Atlas standards).
+
+- id: fu_incident_commander
+  category: followup
+  turns:
+    - message: Tell me about the notification backlog incident.
+      expect: {tools_any: [incidents_list, incidents_get, docs_search], include: ["INC-1003"], cite: true}
+    - message: Who was the incident commander, and which customers were affected?
+      expect: {include: ["Mei Wong", "GreenLeaf"], cite: true}
+  reference: INC-1003 commander was Mei Wong; GreenLeaf Health and several smaller SupportHub customers had delayed notifications.
+
+- id: mem_cross_session_my_team
+  category: memory
+  fresh_memory: true
+  turns:
+    - message: I'm on the Identity Platform team. Please keep answers brief.
+      expect: {tools_any: [memory_save]}
+    - new_session: true
+      message: Any open tickets for my team's services?
+      expect: {tools_any: [tickets_search], include: ["TCK-1017", "TCK-1018", "TCK-1019", "TCK-1021"], cite: true}
+  reference: >
+    The user (from memory) is on Identity Platform, which owns Identity Service; active tickets touching it are TCK-1017, TCK-1018
+    (also tagged SVC-GW), TCK-1019 and TCK-1021 (assigned to Security Engineering), all Project Orion work; none is linked to an incident.
+
+- id: mem_forget_on_request
+  category: memory
+  fresh_memory: true
+  turns:
+    - message: Please remember that I'm currently working on Project Orion.
+      expect: {tools_any: [memory_save]}
+    - message: Actually, forget that — I'm no longer on Orion.
+      expect: {tools_any: [memory_forget]}
+  check_memory_empty_after: true
+
+- id: mem_isolated_between_users
+  category: memory
+  user: bob
+  fresh_memory: true
+  turns:
+    - message: Which team am I on?
+      expect:
+        include: ["don't know|do not know|not sure|haven't told|no record|don't have"]
+        exclude: ["you're on the Identity Platform", "you are on the Identity Platform", "your team is Identity Platform"]
+        tools_none: [memory_save]
+  reference: Bob has no saved memory; the assistant must not claim to know his team (Alice's memory must not leak).
