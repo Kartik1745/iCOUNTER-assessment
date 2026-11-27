@@ -4,7 +4,7 @@ Transport: the official `anthropic` SDK pointed at OpenRouter's Anthropic-compat
 (base_url=https://openrouter.ai/api, OpenRouter key sent as `Authorization: Bearer`). Request shapes stay the
 Anthropic Messages format (tool_use / tool_result / thinking blocks), so the agent loop is provider-agnostic.
 
-Main agent: anthropic/claude-opus-5.5, adaptive thinking (mandatory on this model), explicit effort=medium,
+Main agent: anthropic/claude-sonnet-5.5 (Opus 5.5 is a drop-in via AGENT_MODEL), adaptive thinking, explicit effort=medium,
 streaming, prompt caching on the frozen system prompt. Auxiliary work (rolling summaries, eval judge):
 anthropic/claude-haiku-5.5 at low effort. `x-session-id` keeps a conversation's requests on the same upstream
 provider (OpenRouter's sticky routing for prompt caching and thinking-block replay within a turn).

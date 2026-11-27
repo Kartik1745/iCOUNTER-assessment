@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     # LLM: Claude models via OpenRouter's Anthropic-compatible Messages endpoint (official anthropic SDK, base_url override)
     openrouter_api_key: str = ""
     llm_base_url: str = "https://openrouter.ai/api"  # SDK appends /v1/messages
-    agent_model: str = "anthropic/claude-opus-5.5"
+    agent_model: str = "anthropic/claude-sonnet-5.5"  # cheaper default; anthropic/claude-opus-5.5 also works unchanged
     agent_effort: str = "medium"
     aux_model: str = "anthropic/claude-haiku-5.5"
     max_tokens: int = 64000

@@ -23,7 +23,7 @@ failures and prompt injection.
 ## Prerequisites
 
 - Docker Desktop (Compose v2.24+)
-- An **OpenRouter API key** (the agent uses Claude Opus 5.5 and Claude Haiku 5.5 through OpenRouter)
+- An **OpenRouter API key** (the agent uses Claude Sonnet 5.5 and Claude Haiku 5.5 through OpenRouter)
 - For running tests/evals from the host: [`uv`](https://docs.astral.sh/uv/) (Python 3.12 is installed by uv automatically)
 
 ## Setup and run
@@ -91,7 +91,7 @@ docker compose stop neo4j                     # real database outage; `docker co
 |---|---|---|
 | `OPENROUTER_API_KEY` | — (required) | LLM access via OpenRouter's Anthropic-compatible endpoint |
 | `JWT_SECRET` | dev value | Signs login tokens — set a long random string |
-| `AGENT_MODEL` / `AUX_MODEL` | `anthropic/claude-opus-5.5` / `anthropic/claude-haiku-5.5` | Main agent / summaries + eval judge |
+| `AGENT_MODEL` / `AUX_MODEL` | `anthropic/claude-sonnet-5.5` / `anthropic/claude-haiku-5.5` | Main agent / summaries + eval judge (`anthropic/claude-opus-5.5` works as a drop-in main agent) |
 | `AGENT_EFFORT` | `medium` | Claude effort level for the agent |
 | `ENABLE_FAULT_INJECTION`, `FAULT_ADMIN_TOKEN` | `false`, `dev-fault-token` | Test-only fault endpoint on the MCP server |
 

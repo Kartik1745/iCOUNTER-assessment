@@ -1,6 +1,6 @@
 """System prompt and per-turn context rendering.
 
-The system prompt is frozen per deployment (prompt caching + Opus 5.5 preserved-thinking rules): everything
+The system prompt is frozen per deployment (prompt caching + Claude 5.5 preserved-thinking rules): everything
 that varies per turn (memories, summary) goes into the current user message, never into `system`.
 """
 from __future__ import annotations

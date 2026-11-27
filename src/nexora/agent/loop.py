@@ -1,6 +1,6 @@
 """The agent turn: context assembly -> Claude <-> tools loop -> post-checks -> persistence.
 
-Context per turn (prompt layout respects Opus 5.5's preserved-thinking rule: the system prompt and tool list are
+Context per turn (prompt layout respects the Claude 5.5 models' preserved-thinking rule: the system prompt and tool list are
 frozen; earlier turns are replayed as plain text without thinking blocks; inside a turn, assistant content is
 passed back unchanged):
     system = frozen SYSTEM_PROMPT (cached)        tools = 42 MCP tools (sorted) + memory_save/memory_forget
