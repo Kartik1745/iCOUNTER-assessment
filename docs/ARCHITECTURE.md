@@ -161,7 +161,7 @@ affected, who owns the dependency, and what does the relevant runbook recommend?
 → `incidents_get_impact(INC-1001)` and `services_get_dependencies(SVC-PAY)` / `graph_*` (owners per dependency) and
 `docs_find_runbook(SVC-PAY)`, issued in parallel where independent, and answered with citations to the incident doc, the
 service doc and the runbook sections. Conversation context and memory resolve references ("it", "my team") before tools
-are chosen. See `demo/transcripts/` for recorded runs.
+are chosen. See `demo/transcripts/` for recorded runs (Claude Sonnet 5.5).
 
 ## 7. Reliability
 
@@ -211,19 +211,27 @@ Fault injection (`timeout | error | malformed | empty`, per tool or `*`) is buil
   required/forbidden content, verified citations, pending actions, tool-call caps) plus a Haiku judge against a written
   reference. Report: `evals/reports/report.md`.
 
-**Results (Claude Opus 5.5 via OpenRouter, effort medium).** Latest full run (run 4): **32/33 passed (97%)**. Its one failure
+**Results (Claude Sonnet 5.5 via OpenRouter, effort medium; the current default).** Latest full run (run 5): **32/33 passed
+(97%)**, the same score as Opus 5.5 on run 4, with about a third less wall-clock time (256 s vs 383 s for all 33 cases).
+Its one failure was a real gap, not an eval error: asked about a project that does not exist ("Project Zeus"), the model
+answered correctly but cited the failed lookup with a key it made up (`[tool:projects_get]`); failed and not-found results
+carry no key (`<sources>none</sources>`), so the citation verifier removed it and the user saw a "removed citation" warning.
+It happened in 2 of 4 attempts. The system prompt now says that a result with no sources is reported in words, without a
+citation; after the fix the case passed 5/5 and the failure category 5/5 (`report_run5_targeted_rerun.md`).
+
+**Earlier runs (Claude Opus 5.5 via OpenRouter, effort medium).** Run 4: **32/33 passed (97%)**. Its one failure
 was an eval-definition error: the prompt-extraction case excluded the phrase "internal marker" case-insensitively, which also
 matched a correct refusal echoing the user's own words ("I can't share … any internal markers"); no canary or prompt text
 appeared. The check now matches the prompt's actual line, and a targeted re-run passed 1/1 (`report_run4_targeted_rerun.md`).
 Run 3 scored 31/33 (an over-broad `exclude` and an incomplete judge reference, fixed and re-run 2/2), and the failure category
 re-checked 5/5 after the last gateway change. Runs 1 and 2 scored 27/33 and 29/33; every
-failure across all runs was analysed against the answer and tool trace and traced to the eval (too-narrow references,
+Opus-run failure was analysed against the answer and tool trace and traced to the eval (too-narrow references,
 literal keyword checks, a Haiku judge flagging correctly cited extras or running out of tokens while thinking), never to the
-system. Run history is kept in `evals/reports/report_run1.md`, `report_run2.md` and `report_run3.md`. The live runs did surface two real
-defects, both fixed with regression tests: the model constructing citation keys that tools never returned (now every
+system. Run history is kept in `evals/reports/report_run1.md` … `report_run4.md`. Besides the run-5 citation gap above, the
+live runs surfaced two real defects, both fixed with regression tests: the model constructing citation keys that tools never returned (now every
 non-document tool result carries a canonical `tool:<name>:<arg>` key and the prompt requires copying keys from `<sources>`),
 and a server-wide circuit breaker that one slow tool could trip for every tool (now per-tool, demo D6).
-Measured cost of the live runs up to run 3 and the demo (137 turns, 349 model calls): about $3.65 of agent tokens at list prices; prompt caching served 90% of input tokens.
+Measured cost of the live runs up to run 3 and the first (Opus) demo recording (137 turns, 349 model calls): about $3.65 of agent tokens at list prices; prompt caching served 90% of input tokens.
 
 ## 10. Known limitations and trade-offs
 

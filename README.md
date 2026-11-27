@@ -6,7 +6,7 @@ persistent history, remembers users across sessions, answers from documents (RAG
 failures and prompt injection.
 
 - Design document: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) (architecture, technology choices and justification)
-- Demo transcripts of complex multi-step queries: [`demo/transcripts/`](demo/transcripts/)
+- Demo transcripts of complex multi-step queries, recorded with Claude Sonnet 5.5: [`demo/transcripts/`](demo/transcripts/)
 - Evaluation cases and latest report: [`evals/cases/`](evals/cases/), [`evals/reports/report.md`](evals/reports/report.md)
 
 | Requirement (assignment) | Where |
@@ -69,8 +69,10 @@ make demo               # D1–D6 complex multi-step demos -> demo/transcripts/*
 
 `make eval` options: `uv run python -m evals.run --only <id,...> | --category <name> | --no-judge | --report-name <stem>`.
 
-Latest results: full run 4 **32/33**; the one failure was an eval-definition error, fixed and re-run 1/1
-(`evals/reports/report.md`, `report_run4_targeted_rerun.md`; earlier runs and their analysis in `docs/ARCHITECTURE.md` §9).
+Latest results (Claude Sonnet 5.5): full run 5 **32/33**; the one failure (a citation key invented for a "not found"
+result, caught by the verifier) was fixed in the system prompt and the failure category re-run 5/5
+(`evals/reports/report.md`, `report_run5_targeted_rerun.md`). Opus 5.5 scored 32/33 on run 4. Earlier runs and their
+analysis are in `docs/ARCHITECTURE.md` §9.
 
 `make test-integration`, `make eval` and `make demo` inject tool failures, so they need `ENABLE_FAULT_INJECTION=true` in `.env`
 (then `make up`). It is off by default.

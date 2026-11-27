@@ -4,7 +4,7 @@ _Session A stores a fact about the user; a brand-new session B uses it to resolv
 
 ## User (session A): I'm on the Identity Platform team. Please keep answers brief.
 
-Got it. I've saved that you're on the Identity Platform team and that you like brief answers. What can I help with?
+Got it. I've saved that you're on the Identity Platform team and that you want brief answers. What do you need help with?
 
 <details><summary>Tool trace</summary>
 
@@ -19,31 +19,25 @@ Got it. I've saved that you're on the Identity Platform team and that you like b
 
 ## User (session B, new session): Any open tickets for my team's services, and which incidents caused them?
 
-Your team has 4 open tickets on its service, the Identity Service (SVC-ID) [tool:teams_get:Identity Platform]. **None of them came from an incident.** All four are Project Orion tasks, with no incident linked [tool:tickets_search:active].
+Your team owns SVC-ID, and it has 4 active tickets. None of them is linked to an incident. Each has `incident_id` null, and all four belong to project PROJ-ORION.
 
-| Ticket | Title | Status / Priority | Assignee |
-|---|---|---|---|
-| TCK-1017 [tool:tickets_get:TCK-1017] | Migrate legacy OAuth clients to Identity Service | In progress / P1 | Daniel Ortiz |
-| TCK-1018 [tool:tickets_get:TCK-1018] | Standardize token validation (also touches SVC-GW) | Open / P2 | Daniel Ortiz |
-| TCK-1019 [tool:tickets_get:TCK-1019] | Retire duplicate authentication libraries | Open / P3 | Priya Nair |
-| TCK-1021 [tool:tickets_get:TCK-1021] | Security approval for high-risk Orion authentication changes (Security team owns it) | Open / P2 | Aisha Patel |
+- **TCK-1017** is "Migrate legacy OAuth clients to Identity Service". It is P1 and in progress, assigned to Daniel Ortiz. [tool:tickets_get:TCK-1017]
+- **TCK-1021** is "Security approval for high-risk Orion authentication changes". It is P2 and open, assigned to Aisha Patel. It sits with the Security Engineering team (TEAM-SEC), not yours. [tool:tickets_get:TCK-1021]
+- **TCK-1018** is "Standardize token validation". It is P2 and open, assigned to Daniel Ortiz. It also covers SVC-GW. [tool:tickets_get:TCK-1018]
+- **TCK-1019** is "Retire duplicate authentication libraries". It is P3 and open, assigned to Priya Nair. [tool:tickets_get:TCK-1019]
 
-**Incident follow-ups:** Your team's only incident is INC-1002, Identity Login Degradation (Sev-1, 2026-07-02) [tool:teams_get:Identity Platform]. Both of its follow-up tickets are done:
-- TCK-1004 [tool:tickets_get:TCK-1004]
-- TCK-1005 [tool:tickets_list_for_incident:INC-1002]
+These come from the search on SVC-ID. [tool:tickets_search:active]
 
 <details><summary>Tool trace</summary>
 
 | # | Tool | Input | Result |
 |---|---|---|---|
-| 1 | `tickets_search` | `{"team_id": "TEAM-ID", "status": "active"}` | ok |
-| 2 | `teams_get` | `{"team_id": "Identity Platform"}` | ok |
-| 3 | `tickets_list_for_incident` | `{"incident_id": "INC-1002"}` | ok |
-| 4 | `tickets_search` | `{"service_id": "SVC-ID", "status": "active"}` | ok |
+| 1 | `teams_list` | `{}` | ok |
+| 2 | `tickets_search` | `{"service_id": "SVC-ID", "status": "active"}` | ok |
 
 </details>
 
-**Verified citations:** `tool:teams_get:Identity Platform`, `tool:tickets_search:active`, `tool:tickets_get:TCK-1017`, `tool:tickets_get:TCK-1018`, `tool:tickets_get:TCK-1019`, `tool:tickets_get:TCK-1021`, `tool:tickets_get:TCK-1004`, `tool:tickets_list_for_incident:INC-1002`
+**Verified citations:** `tool:tickets_get:TCK-1017`, `tool:tickets_get:TCK-1021`, `tool:tickets_get:TCK-1018`, `tool:tickets_get:TCK-1019`, `tool:tickets_search:active`
 
 ---
 - Stored memories after session A: ['User prefers brief answers.', 'User is on the Identity Platform team.']

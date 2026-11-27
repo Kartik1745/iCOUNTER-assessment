@@ -4,93 +4,90 @@ _Context-aware follow-ups: 'it' resolves to Project Apollo._
 
 ## User: Tell me about Project Apollo.
 
-**Project Apollo** is an in-progress project to modernize how Nexora sends notifications to customers [doc:projects/project-apollo.md].
+**Project Apollo** is a customer-notification modernization initiative. Its status is **In progress** [doc:projects/project-apollo.md].
 
-**Ownership**
-- Executive sponsor: Rohan Iyer (EMP-007), Engineering Manager, Customer Experience [doc:projects/project-apollo.md]
-- Technical owner: Mei Wong (EMP-008), Technical Lead, Customer Experience [doc:projects/project-apollo.md]
-- Primary team: Customer Experience (TEAM-CX) [doc:projects/project-apollo.md]
-- The sources disagree on which team runs it. The Payments Engineering team doc lists Apollo among that team's "recent projects" [doc:teams/payments-engineering.md], but the project's own doc names Customer Experience as the primary team [doc:projects/project-apollo.md]. The project doc is the official source, so Payments Engineering is at most involved, not the owner.
+**Scope** [doc:projects/project-apollo.md]
+- Migrate legacy notification workflows to Notification Service.
+- Standardize customer communication preferences through Customer Profile Service.
+- Improve observability of notification delivery.
 
-**Scope**
-- Move old notification workflows onto Notification Service [doc:projects/project-apollo.md]
-- Standardize customers' communication preferences through Customer Profile Service [doc:projects/project-apollo.md]
-- Make it easier to see whether notifications are delivered [doc:projects/project-apollo.md]
+**Ownership** [tool:projects_get:Project Apollo]
+- Executive sponsor: Rohan Iyer (Engineering Manager, TEAM-CX)
+- Technical owner: Mei Wong (Technical Lead, TEAM-CX)
+- Primary team: Customer Experience (TEAM-CX)
 
-**Dependencies**
-- Project Atlas, for its observability standards for new dashboards [doc:projects/project-apollo.md]
-- Identity Service (SVC-ID), for authenticated admin workflows [doc:projects/project-apollo.md]
-- No other projects depend on Apollo [tool:projects_get_dependencies:PROJ-APOLLO]
+**Services involved** [tool:projects_get_services:Project Apollo]
+- Customer Profile Service (SVC-CUST), owned by Customer Experience
+- Notification Service (SVC-NOTIFY), owned by Customer Experience
+- API Gateway (SVC-GW), owned by Core Platform
+
+**Dependencies** [tool:projects_get_dependencies:Project Apollo]
+- Project Atlas, for observability standards for new dashboards.
+- Identity Service (SVC-ID, owned by Identity Platform), for authenticated administrative workflows.
+- No other projects depend on Apollo.
 
 **Known risk**
-If Customer Profile Service returns out-of-date communication preferences, notifications could go out with the wrong settings. To guard against this, the project needs metrics showing how fresh preferences are before each migration stage [doc:projects/project-apollo.md].
+- If Customer Profile Service returns stale communication preferences, notifications may be sent with outdated settings.
+- The project therefore requires preference freshness metrics before each migration stage [tool:projects_get:Project Apollo].
 
-**Success metric:** none is recorded in the KB [tool:projects_get:PROJ-APOLLO].
-
-I can also look up the project's tickets, the teams that own Notification Service and Customer Profile Service, or how those services are running right now.
+**Gaps and discrepancies**
+- No success metric is defined in the KB.
+- The Payments Engineering team doc lists Apollo among its recent projects. The project doc names Customer Experience as the primary team, and I treated the project doc as canonical [doc:teams/payments-engineering.md].
 
 <details><summary>Tool trace</summary>
 
 | # | Tool | Input | Result |
 |---|---|---|---|
-| 1 | `projects_get` | `{"project_id": "PROJ-APOLLO"}` | ok |
-| 2 | `projects_get_dependencies` | `{"project_id": "PROJ-APOLLO"}` | ok |
+| 1 | `projects_get_services` | `{"project_id": "Project Apollo"}` | ok |
+| 2 | `projects_get` | `{"project_id": "Project Apollo"}` | ok |
+| 3 | `projects_get_dependencies` | `{"project_id": "Project Apollo"}` | ok |
 
 </details>
 
-**Verified citations:** `doc:projects/project-apollo.md`, `doc:teams/payments-engineering.md`, `tool:projects_get_dependencies:PROJ-APOLLO`, `tool:projects_get:PROJ-APOLLO`
+**Verified citations:** `doc:projects/project-apollo.md`, `tool:projects_get:Project Apollo`, `tool:projects_get_services:Project Apollo`, `tool:projects_get_dependencies:Project Apollo`, `doc:teams/payments-engineering.md`
 
 ## User: Who owns it?
 
-Customer Experience (TEAM-CX) owns Project Apollo, and Rohan Iyer and Mei Wong hold the named roles [doc:projects/project-apollo.md].
+**Project Apollo** is owned by the Customer Experience team (TEAM-CX) [doc:projects/project-apollo.md]. The ownership roles are:
 
-**Ownership roles**
-- **Executive sponsor:** Rohan Iyer (EMP-007), Engineering Manager, Customer Experience [doc:projects/project-apollo.md]
-- **Technical owner:** Mei Wong (EMP-008), Technical Lead, Customer Experience [doc:projects/project-apollo.md]
-- **Primary team:** Customer Experience (TEAM-CX) [doc:projects/project-apollo.md]
+- **Primary team:** Customer Experience (TEAM-CX) [tool:projects_get:Project Apollo]
+- **Executive sponsor:** Rohan Iyer (EMP-007), Engineering Manager, TEAM-CX [tool:projects_get:Project Apollo]
+- **Technical owner:** Mei Wong (EMP-008), Technical Lead, TEAM-CX [tool:projects_get:Project Apollo]
 
-**Conflicting source:** The Payments Engineering team doc lists Apollo among that team's recent projects [doc:teams/payments-engineering.md]. The project's own doc names Customer Experience as the primary team, and that doc is the official source. So Payments Engineering may be involved, but it doesn't own the project [tool:projects_get:PROJ-APOLLO].
-
-**Who owns the services Apollo uses**
-- Notification Service (SVC-NOTIFY): Customer Experience [tool:graph_ownership_chain:PROJ-APOLLO]
-- Customer Profile Service (SVC-CUST): Customer Experience [tool:graph_ownership_chain:PROJ-APOLLO]
-- API Gateway (SVC-GW): TEAM-PLAT, a different team [tool:graph_ownership_chain:PROJ-APOLLO]
+**Discrepancy:** The Payments Engineering (TEAM-PAY) doc lists Apollo among its recent projects [doc:teams/payments-engineering.md]. The project's own doc names Customer Experience as the primary team, so I treated that as canonical [doc:projects/project-apollo.md].
 
 <details><summary>Tool trace</summary>
 
 | # | Tool | Input | Result |
 |---|---|---|---|
-| 1 | `projects_get` | `{"project_id": "PROJ-APOLLO"}` | ok |
-| 2 | `graph_ownership_chain` | `{"entity_id": "PROJ-APOLLO"}` | ok |
+| 1 | `projects_get` | `{"project_id": "Project Apollo"}` | ok |
 
 </details>
 
-**Verified citations:** `doc:projects/project-apollo.md`, `doc:teams/payments-engineering.md`, `tool:projects_get:PROJ-APOLLO`, `tool:graph_ownership_chain:PROJ-APOLLO`
+**Verified citations:** `doc:projects/project-apollo.md`, `tool:projects_get:Project Apollo`, `doc:teams/payments-engineering.md`
 
 ## User: What services does it depend on?
 
-Project Apollo has one formal service dependency, Identity Service (SVC-ID), and it also works directly with three other services [tool:projects_get_services:PROJ-APOLLO].
+Project Apollo has one explicit service dependency:
 
-**Service it depends on**
-- **Identity Service (SVC-ID):** owned by Identity Platform (TEAM-ID). Apollo needs it for logged-in admin workflows [doc:projects/project-apollo.md].
+- **Identity Service (SVC-ID)**, owned by Identity Platform (TEAM-ID). Apollo needs it for authenticated administrative workflows [tool:projects_get_services:Project Apollo] [doc:projects/project-apollo.md].
 
-**Services the project works on**
-- **Notification Service (SVC-NOTIFY):** owned by Customer Experience. Old notification workflows are being moved onto it [doc:projects/project-apollo.md].
-- **Customer Profile Service (SVC-CUST):** owned by Customer Experience. It provides the standardized communication preferences [doc:projects/project-apollo.md].
-- **API Gateway (SVC-GW):** owned by Core Platform (TEAM-PLAT) [tool:projects_get_services:PROJ-APOLLO].
+Apollo also depends on **Project Atlas**, for its observability standards for new dashboards. That is a project dependency, not a service one [tool:projects_get_dependencies:Project Apollo].
 
-**Other dependency (a project, not a service)**
-- **Project Atlas:** Apollo uses its observability standards for new dashboards [tool:projects_get_dependencies:PROJ-APOLLO].
+Apollo also *involves* three services. The KB lists these as involved, not as dependencies [tool:projects_get_services:Project Apollo]:
+- Customer Profile Service (SVC-CUST), owned by Customer Experience
+- Notification Service (SVC-NOTIFY), owned by Customer Experience
+- API Gateway (SVC-GW), owned by Core Platform
 
-Of these, only Identity Service and API Gateway are owned by teams outside Customer Experience.
+I didn't trace the involved services' own upstream dependencies. I can do that if you want.
 
 <details><summary>Tool trace</summary>
 
 | # | Tool | Input | Result |
 |---|---|---|---|
-| 1 | `projects_get_services` | `{"project_id": "PROJ-APOLLO"}` | ok |
-| 2 | `projects_get_dependencies` | `{"project_id": "PROJ-APOLLO"}` | ok |
+| 1 | `projects_get_services` | `{"project_id": "Project Apollo"}` | ok |
+| 2 | `projects_get_dependencies` | `{"project_id": "Project Apollo"}` | ok |
 
 </details>
 
-**Verified citations:** `tool:projects_get_services:PROJ-APOLLO`, `doc:projects/project-apollo.md`, `tool:projects_get_dependencies:PROJ-APOLLO`
+**Verified citations:** `tool:projects_get_services:Project Apollo`, `doc:projects/project-apollo.md`, `tool:projects_get_dependencies:Project Apollo`

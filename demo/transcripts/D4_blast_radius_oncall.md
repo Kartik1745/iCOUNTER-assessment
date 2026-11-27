@@ -4,38 +4,40 @@ _Multi-hop graph traversal plus the on-call system._
 
 ## User: If Identity Service degrades, which products and customers are hit, and who is on call?
 
-Identity Service is owned by your team, Identity Platform. If it degrades, it could hit **3 products and 4 customers** [tool:graph_blast_radius:Identity Service].
+If Identity Service (SVC-ID) degrades, three products and four customers are potentially hit. The graph derives this impact from dependency edges, so it is potential, not observed [tool:graph_blast_radius:SVC-ID].
 
-**Products** (all three are built directly on Identity Service) [tool:graph_blast_radius:Identity Service]:
-- BillingPro [doc:products/billingpro.md]
-- CommerceCloud [doc:products/commercecloud.md]
-- SupportHub [doc:products/supporthub.md]
+**Products**
+- BillingPro [tool:graph_blast_radius:SVC-ID]
+- CommerceCloud [tool:graph_blast_radius:SVC-ID]
+- SupportHub [tool:graph_blast_radius:SVC-ID]
 
-**Customers** (each one lists Identity Service as important to them) [tool:graph_blast_radius:Identity Service]:
-- BluePeak Travel [doc:customers/bluepeak-travel.md]
-- GreenLeaf Health [doc:customers/greenleaf-health.md]
-- Northstar Retail [doc:customers/northstar-retail.md]
-- Redwood Outfitters [doc:customers/redwood-outfitters.md]
+**Customers** (each lists Identity Service as important)
+- BluePeak Travel
+- GreenLeaf Health
+- Northstar Retail
+- Redwood Outfitters [tool:graph_blast_radius:SVC-ID]
 
-**Other services that could degrade with it:**
-- **Rely on it directly:** Customer Profile, Data Platform, API Gateway, Order and Payment.
-- **Rely on it through API Gateway:** Notification and Search. [tool:graph_blast_radius:Identity Service]
+**Dependent services**
+- Directly dependent: Customer Profile Service, Data Platform, API Gateway, Order Service and Payment Service.
+- Dependent through API Gateway: Notification Service and Search Service. [tool:graph_blast_radius:SVC-ID]
 
-This list comes from the dependency map, so it shows what could be affected, not what has actually broken [tool:graph_blast_radius:Identity Service].
+**On call (Identity Platform, IDENTITY-PRIMARY)**
+- The current shift runs from 2026-11-23 09:00 UTC to 2026-11-30 09:00 UTC.
+- Primary: Daniel Ortiz (daniel.ortiz@nexora.example).
+- Secondary: Priya Nair (priya.nair@nexora.example).
+- Pager: pager://identity-primary [tool:teams_get_oncall:IDENTITY-PRIMARY]
 
-**On call now** (rotation IDENTITY-PRIMARY, shift runs until 2026-11-30 09:00 UTC) [tool:teams_get_oncall:IDENTITY-PRIMARY]:
-- **Primary:** Daniel Ortiz, daniel.ortiz@nexora.example
-- **Secondary:** Priya Nair, priya.nair@nexora.example
-- **Pager:** pager://identity-primary
+The runbook is "Identity Service Outage" [doc:runbooks/identity-outage.md].
 
 <details><summary>Tool trace</summary>
 
 | # | Tool | Input | Result |
 |---|---|---|---|
-| 1 | `graph_ownership_chain` | `{"entity_id": "Identity Service"}` | ok |
-| 2 | `graph_blast_radius` | `{"service_id": "Identity Service"}` | ok |
+| 1 | `teams_list` | `{}` | ok |
+| 2 | `services_get` | `{"service_id": "Identity Service"}` | ok |
 | 3 | `teams_get_oncall` | `{"team_id": "TEAM-ID"}` | ok |
+| 4 | `graph_blast_radius` | `{"service_id": "SVC-ID"}` | ok |
 
 </details>
 
-**Verified citations:** `tool:graph_blast_radius:Identity Service`, `doc:products/billingpro.md`, `doc:products/commercecloud.md`, `doc:products/supporthub.md`, `doc:customers/bluepeak-travel.md`, `doc:customers/greenleaf-health.md`, `doc:customers/northstar-retail.md`, `doc:customers/redwood-outfitters.md`, `tool:teams_get_oncall:IDENTITY-PRIMARY`
+**Verified citations:** `tool:graph_blast_radius:SVC-ID`, `tool:teams_get_oncall:IDENTITY-PRIMARY`, `doc:runbooks/identity-outage.md`
