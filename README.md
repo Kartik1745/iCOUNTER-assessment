@@ -29,11 +29,12 @@ failures and prompt injection.
 ## Setup and run
 
 ```bash
-cd nexora-assistant
+git clone https://github.com/Kartik1745/iCOUNTER-assessment.git
+cd iCOUNTER-assessment
 cp .env.example .env          # then set OPENROUTER_API_KEY and a long random JWT_SECRET (and ENABLE_FAULT_INJECTION=true for tests/evals/demo)
 make up                       # builds the image; starts Postgres(pgvector), Neo4j, MCP server (:8001), app (:8000)
 make ingest                   # schema + synthetic seed + knowledge graph + embeddings (idempotent)
-open http://localhost:8000    # sign in as alice / alice-demo-pass (also bob, carol)
+open http://localhost:8000    # (or open it in any browser) sign in as alice / alice-demo-pass (also bob, carol)
 ```
 
 `make ingest` prints what it loaded — expected: 57 graph nodes / 164 relationships, 149 document chunks from 47 documents,
@@ -96,11 +97,10 @@ docker compose stop neo4j                     # real database outage; `docker co
 | `AGENT_MODEL` / `AUX_MODEL` | `anthropic/claude-sonnet-5.5` / `anthropic/claude-haiku-5.5` | Main agent / summaries + eval judge (`anthropic/claude-opus-5.5` works as a drop-in main agent) |
 | `AGENT_EFFORT` | `medium` | Claude effort level for the agent |
 | `ENABLE_FAULT_INJECTION`, `FAULT_ADMIN_TOKEN` | `false`, `dev-fault-token` | Test-only fault endpoint on the MCP server |
-
-All published ports bind to `127.0.0.1` only; the MCP server in particular is an internal service (the app reaches it over the compose network).
 | `DOCS_MIN_SCORE` | `0.62` | Similarity floor below which document search returns "no results" |
 
-All settings live in `src/nexora/config.py`.
+All settings live in `src/nexora/config.py`. All published ports bind to `127.0.0.1` only; the MCP server in particular is an
+internal service (the app reaches it over the compose network).
 
 ## Sample dataset
 
